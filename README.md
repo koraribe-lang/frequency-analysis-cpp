@@ -25,40 +25,49 @@ and automated software testing.
 - Maps and vectors
 - Exception handling
 - Algorithm design
-- Automated testing
+- GitHub Actions
+- Continuous Integration (CI)
 
 ## Project Structure
 
-- frequency.cpp: Main application and automated tests.
+- frequency.cpp: Main application and automated checks.
 - README.md: Project documentation.
+- .github/workflows/cpp-tests.yml: CI workflow.
 
 ## How to Compile
 
-    g++ frequency.cpp -o frequency.exe
+    g++ -std=c++17 frequency.cpp -o frequency
 
-## How to Run on Windows
+## How to Run
 
-    frequency.exe
-
-## Test Results
-
-The original version passed four local checks.
-The updated version compiled successfully and
-passed eight checks in a separate test environment.
-
-Local execution of the updated version was blocked
-by Windows Smart App Control.
+    ./frequency
 
 ## Continuous Integration
 
-GitHub Actions will be used to compile and test
-the project automatically.
+GitHub Actions automatically compiles and tests
+the application in a Linux environment.
+
+The workflow runs on pushes, pull requests,
+and manual execution.
+
+## Test Results
+
+All eight automated checks passed successfully
+through GitHub Actions on November 27, 2026.
+
+Result:
+
+    8 checks passed
 
 ## Development
 
 This portfolio project was developed with
-AI-assisted guidance and customized using
-synthetic numerical data.
+AI-assisted guidance, customized, compiled,
+and tested using synthetic numerical data.
+
+The updated application was successfully tested
+through GitHub Actions after local execution
+was blocked by Windows security policies.
 
 ## Portfolio Owner
 
