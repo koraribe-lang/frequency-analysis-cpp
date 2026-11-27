@@ -1,0 +1,20 @@
+name: C++ Automated Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ code
+        run: g++ -std=c++17 -Wall -Wextra frequency.cpp -o frequency
+
+      - name: Run automated checks
+        run: ./frequency
