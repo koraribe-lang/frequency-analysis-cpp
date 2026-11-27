@@ -59,11 +59,12 @@ Result:
 
     8 checks passed
 
-## Development
+## Project Purpose
 
-This portfolio project was developed with
-AI-assisted guidance, customized, compiled,
-and tested using synthetic numerical data.
+This educational portfolio project focuses on
+numerical data analysis, frequency counting,
+algorithm design, exception handling, and
+automated software testing using synthetic data.
 
 The updated application was successfully tested
 through GitHub Actions after local execution
