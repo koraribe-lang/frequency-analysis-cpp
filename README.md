@@ -14,12 +14,12 @@ and automated software testing.
 - Handles positive, negative, and zero values.
 - Handles empty datasets.
 - Resolves frequency ties using the smallest value.
-- Implements eight automated checks.
+- Runs eleven automated checks, including with `NDEBUG` enabled.
 
 ## Technologies
 
 - C++
-- GCC 16.2.0
+- GCC (verified on 14.2.0)
 - MSYS2 UCRT64
 - Standard Template Library (STL)
 - Maps and vectors
@@ -50,25 +50,28 @@ the application in a Linux environment.
 The workflow runs on pushes, pull requests,
 and manual execution.
 
-## Test Results
+## Input, output, and design
 
-All eight automated checks passed successfully
-through GitHub Actions on November 27, 2026.
+`frequency` takes a vector of integers and returns a sorted map from values
+to counts (`std::size_t`). For `{20, 10, 20, 10}`, both counts are 2 and
+`mostFrequent` returns 10. The map iterates in ascending key order, so the
+first key with the highest count wins. An empty vector yields an empty map
+and requesting its mode throws `std::invalid_argument`.
 
-Result:
+With n inputs and k distinct values, counting takes O(n log(k + 1)) time
+and O(k) extra space. The mode scan takes O(k) time. The ordered map makes
+tie-breaking deterministic with a single scan.
 
-    8 checks passed
+## Verification
 
-## Project Purpose
+The executable runs 11 checks covering counts, ties, permutations, empty
+input, and integer extremes. Checks execute even in builds with `NDEBUG`:
 
-This educational portfolio project focuses on
-numerical data analysis, frequency counting,
-algorithm design, exception handling, and
-automated software testing using synthetic data.
+    g++ -std=c++17 -DNDEBUG -Wall -Wextra -Werror -pedantic frequency.cpp -o frequency
+    ./frequency
 
-The updated application was successfully tested
-through GitHub Actions after local execution
-was blocked by Windows security policies.
+The program prints `11 checks passed` after all checks succeed.
+The sample data are synthetic.
 
 ## Portfolio Owner
 
