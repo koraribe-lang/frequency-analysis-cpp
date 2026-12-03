@@ -1,11 +1,12 @@
-#include <cassert>
+#include <cstddef>
+#include <limits>
 #include <iostream>
 #include <map>
 #include <vector>
 #include <stdexcept>
 
-std::map<int, int> frequency(const std::vector<int>& values) {
-    std::map<int, int> counts;
+std::map<int, std::size_t> frequency(const std::vector<int>& values) {
+    std::map<int, std::size_t> counts;
     for (int value : values) {
         ++counts[value];
     }
@@ -19,7 +20,7 @@ int mostFrequent(const std::vector<int>& values) {
 
     auto counts = frequency(values);
     int result = counts.begin()->first;
-    int highest = 0;
+    std::size_t highest = 0;
 
     for (const auto& entry : counts) {
         if (entry.second > highest) {
@@ -31,19 +32,25 @@ int mostFrequent(const std::vector<int>& values) {
     return result;
 }
 
+void check(bool condition, const char* label) {
+    if (!condition) {
+        throw std::logic_error(label);
+    }
+}
+
 int main() {
-    const std::map<int, int> expected{
+    const std::map<int, std::size_t> expected{
         {1, 2}, {2, 1}, {3, 1}
     };
 
-    assert(frequency({1, 2, 1, 3}) == expected);
-    assert(frequency({}).empty());
-    assert(frequency({-2, -2}).at(-2) == 2);
-    assert(frequency({0}).at(0) == 1);
+    check(frequency({1, 2, 1, 3}) == expected, "count repeated values");
+    check(frequency({}).empty(), "empty count");
+    check(frequency({-2, -2}).at(-2) == 2, "negative count");
+    check(frequency({0}).at(0) == 1, "zero count");
 
-    assert(mostFrequent({80, 90, 80, 70}) == 80);
-    assert(mostFrequent({50}) == 50);
-    assert(mostFrequent({20, 10, 20, 10}) == 10);
+    check(mostFrequent({80, 90, 80, 70}) == 80, "mode");
+    check(mostFrequent({50}) == 50, "single value");
+    check(mostFrequent({20, 10, 20, 10}) == 10, "tie");
 
     try {
         mostFrequent({});
@@ -51,6 +58,12 @@ int main() {
     } catch (const std::invalid_argument&) {
     }
 
-    std::cout << "8 checks passed\n";
+    const int low = std::numeric_limits<int>::min();
+    const int high = std::numeric_limits<int>::max();
+    check(mostFrequent({high, low, high, low}) == low, "integer extremes");
+    check(mostFrequent({-2, 0, 0, -2, 1}) == -2, "mixed tie");
+    check(frequency({2, 3, 1, 1}) == expected, "permutation");
+
+    std::cout << "11 checks passed\n";
     return 0;
 }
